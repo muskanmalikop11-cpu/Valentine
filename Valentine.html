@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffb6c1, #ffe6ee);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      z-index: 2;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      max-width: 300px;
+    }
+
+    h1 {
+      color: #e6005c;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #999;
+      color: white;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 24px;
+      color: #e6005c;
+      font-weight: bold;
+    }
+
+    #photo {
+      display: none;
+      margin-top: 15px;
+    }
+
+    #photo img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* HEARTS */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn" onclick="changeToYes()">No</button>
+
+    <div id="result"></div>
+
+    <div id="photo">
+  <img src="ourphoto.jpg" alt="Our Photo">
+  <p style="margin-top:10px; font-size:20px; color:#e6005c; font-weight:bold;">
+    Forever Us 💞
+  </p>
+</div>
+
+  <script>
+    setInterval(createHeart, 300);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    function changeToYes() {
+      const noBtn = document.getElementById("noBtn");
+      noBtn.innerText = "Yes";
+      noBtn.id = "yesBtn";
+      noBtn.onclick = sayYes;
+    }
+
+    function sayYes() {
+      document.getElementById("result").innerHTML = "Hurray!!! 🎉💖";
+      document.getElementById("photo").style.display = "block";
+
+      for (let i = 0; i < 15; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+    }
+  </script>
+
+</body>
+</html>
